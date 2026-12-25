@@ -1,0 +1,19 @@
+// Records the real canvas as video while two Expert CPUs play, in real time. Run it alone: it needs the graphics card.
+// node tools/film.mjs out.webm [dist folder] [seconds] scene [scene ...]
+// scene = p1:p2:arena   a normal fight    ult:p1:p2:arena   p1 opens with the ultimate    ko:p1:p2:arena   ends on a knockout    story:chapter:part   a story scene, as it plays by itself. @0 to @5 are the Workshop's guests
+// The sound is recorded too: whatever the game sends to the speakers is sent to the file as well.
+import { host, launch } from './browser.mjs'; import { writeFileSync } from 'node:fs'; import { resolve } from 'node:path';
+const [out, dir, secs, ...scenes] = process.argv.slice(2), srv = await host(resolve(dir)), b = await launch({ width: 1280, height: 720 });
+try {
+  await b.open(srv.url, 'window.__sc && !window.__sc.app.booting'); await b.wait(700);
+  const url = await b.eval(`(async () => {
+    const { app, r, save, Brain } = __sc, pic = id => id[0] === '@' ? __sc.forge.entrant(__sc.format.PRESETS[+id.slice(1)]) : { id, skin: 0 }; save.settings.quality = 1; app.apply(); const wait = ms => new Promise(ok => setTimeout(ok, ms)), cv = r.cv, st = cv.captureStream(60); let ear = null; const link = AudioNode.prototype.connect; AudioNode.prototype.connect = function (to, ...a) { const o = link.call(this, to, ...a); if (to === this.context.destination) { ear ??= this.context.createMediaStreamDestination(); link.call(this, ear); } return o; }; __sc.audio.wake(); await wait(300); if (ear) st.addTrack(ear.stream.getAudioTracks()[0]); const rec = new MediaRecorder(st, { mimeType: 'video/webm;codecs=vp9,opus', videoBitsPerSecond: 9e6 }), parts = []; rec.ondataavailable = e => parts.push(e.data);
+    for (const [i, S] of ${JSON.stringify(scenes)}.entries()) { if (S.startsWith('story:')) { const [, ch, node] = S.split(':').map(Number); save.settings.auto = true; save.story.open = 8; app.quit(); __sc.STORY.jump({ ch, node }); await wait(60); while (app.busy || app.scene !== 'story') await wait(16); if (rec.state === 'inactive') rec.start(500); else rec.resume(); await wait(${+secs} * 1000); rec.pause(); continue; }
+      const q = S.split(':'), kind = q.length === 4 ? q.shift() : 'fight', [p, o, arena] = q;
+      const s = { mode: 'quick', solo: true, fightLevel: 3, count: 0, arena, p1: pic(p), p2: pic(o), setup() {}, config() { return { p1: this.p1, p2: this.p2, mode: 'quick', rounds: 1, time: 90, label: '', seed: 11 + i, intro: kind === 'fight' ? 'full' : 'off' }; } };
+      if (app.enter) { app.enter(s); while (app.busy || app.scene !== 'fight' || app.paused) await wait(16); } else app.fight(s); app.brains = [new Brain(3), new Brain(3)]; const m = app.m; if (rec.state === 'inactive') rec.start(500); else rec.resume(); const end = performance.now() + ${+secs} * 1000;
+      if (kind !== 'fight') { while (m.phase !== 'fight') await wait(16); m.f[0].energy = 300; if (kind === 'ko') m.f[1].hp = 22; app.brains[0] = { n: 0, think() { return this.n++ > 14 && !m.cine && this.n % 40 === 15 && kind === 'ult' ? { ult: true, down: true } : {}; } }; await wait(900); if (m.phase === 'fight' && !m.cine && kind === 'ko') m.f[1].energy = 0; while (m.cine) await wait(16); await wait(1400); app.brains[0] = new Brain(3); }
+      while (performance.now() < end && !app.ended) await wait(16); rec.pause(); app.ended = true; }
+    const done = new Promise(ok => rec.onstop = ok); rec.stop(); await done; const f = new FileReader(); return new Promise(ok => { f.onload = () => ok(f.result); f.readAsDataURL(new Blob(parts, { type: 'video/webm' })); });
+  })()`); writeFileSync(out, Buffer.from(url.split(',')[1], 'base64')); console.log(out, (url.length * .75 / 1048576).toFixed(1) + ' MB', b.errors.slice(0, 2).join(' '));
+} finally { await b.close(); srv.close(); }

@@ -1,0 +1,30 @@
+{
+  "engine": "Kokoro-82M v1.0 (Apache-2.0) through sherpa-onnx 2.0.4 (Apache-2.0)",
+  "note": "Each profile is a weighted blend of the model's own synthetic voice embeddings, so nobody real is imitated. semis = pitch shift in semitones.",
+  "profiles": {
+    "phantom": { "slot": 28, "lang": "us", "mix": { "am_puck": 0.5, "am_michael": 0.3, "am_echo": 0.2 }, "speed": 0.93, "semis": 0, "tone": "restrained, youthful, thoughtful" },
+    "titan": { "slot": 29, "lang": "us", "mix": { "am_onyx": 0.45, "am_michael": 0.35, "am_fenrir": 0.2 }, "speed": 0.92, "semis": -1.3, "clear": 1, "tone": "deep, calm, dignified" },
+    "shadow": { "slot": 30, "lang": "gb", "mix": { "bm_fable": 0.6, "bm_lewis": 0.4 }, "speed": 0.95, "semis": -0.4, "tone": "controlled, dry, sophisticated" },
+    "voltage": { "slot": 31, "lang": "us", "mix": { "af_bella": 0.6, "af_jessica": 0.4 }, "speed": 1.08, "semis": 0.8, "tone": "expressive, fast, youthful" },
+    "frost": { "slot": 32, "lang": "gb", "mix": { "bf_isabella": 0.5, "af_heart": 0.3, "af_nicole": 0.2 }, "speed": 0.88, "semis": -0.3, "tone": "calm, measured, precise" },
+    "inferno": { "slot": 33, "lang": "us", "mix": { "am_fenrir": 0.7, "am_adam": 0.3 }, "speed": 1.04, "semis": -0.6, "tone": "intense, warm, commanding" },
+    "cantor": { "slot": 34, "lang": "gb", "mix": { "bf_emma": 0.8, "bf_alice": 0.2 }, "speed": 0.9, "semis": -1.4, "tone": "older, gentle, unhurried; also the narrator" },
+    "marrow": { "slot": 35, "lang": "gb", "mix": { "bm_george": 0.55, "am_santa": 0.45 }, "speed": 1.0, "semis": 0.6, "tone": "elderly, amused" },
+    "pell": { "slot": 36, "lang": "us", "mix": { "af_sarah": 0.6, "af_kore": 0.4 }, "speed": 0.98, "semis": -0.5, "tone": "practical, warm" },
+    "tam": { "slot": 37, "lang": "us", "mix": { "af_sky": 0.6, "af_jessica": 0.4 }, "speed": 0.98, "semis": 3.4, "tone": "small child" },
+    "wren": { "slot": 38, "lang": "gb", "mix": { "bf_lily": 0.6, "af_sky": 0.4 }, "speed": 0.94, "semis": 3.8, "tone": "small child, sleepy" },
+    "target": { "slot": 40, "lang": "gb", "mix": { "bm_daniel": 0.55, "bm_george": 0.2, "am_michael": 0.25 }, "speed": 0.9, "semis": -0.7, "clear": 1, "tone": "calm, intelligent, quietly amused" },
+    "ash": { "slot": 41, "lang": "us", "mix": { "am_eric": 0.5, "am_onyx": 0.3, "af_river": 0.2 }, "speed": 0.9, "semis": -0.8, "clear": 1, "tone": "low and unhurried" },
+    "reed": { "slot": 42, "lang": "us", "mix": { "af_nova": 0.5, "am_liam": 0.25, "af_sky": 0.25 }, "speed": 1.06, "semis": 0.6, "tone": "light and quick" },
+    "marble": { "slot": 43, "lang": "gb", "mix": { "bf_alice": 0.55, "bf_isabella": 0.3, "af_kore": 0.15 }, "speed": 0.92, "semis": -0.5, "tone": "cool and exact" },
+    "flint": { "slot": 44, "lang": "us", "mix": { "am_adam": 0.45, "am_santa": 0.2, "am_fenrir": 0.35 }, "speed": 0.98, "semis": -1.0, "tone": "rough and warm" },
+    "aren": { "slot": 28, "lang": "us", "mix": { "am_puck": 0.5, "am_michael": 0.3, "am_echo": 0.2 }, "speed": 0.96, "semis": 0.7, "fx": "far", "tone": "Phantom's voice, heard from across a hall" },
+    "echo": { "slot": 39, "lang": "us", "mix": { "am_echo": 0.5, "af_river": 0.5 }, "speed": 0.86, "semis": -1.2, "fx": "far", "tone": "neither young nor old; hollow" },
+    "nar": { "as": "cantor" }
+  },
+  "say": { "titan's": "titan's" },
+  "names": {
+    "us": { "aren": "ˈ ɛ ɹ ə n", "ysmere": "ˈ ɪ z m ɪ ɹ", "ilune": "ɪ l ˈ u n", "sefa": "s ˈ ɛ f ə", "halden": "h ˈ ɔ l d ə n", "ansa": "ˈ æ n s ə", "teo": "t ˈ A O", "osk": "ˈ ɑ s k", "cinderfall": "s ˈ ɪ n d ə ɹ f ˌ ɔ l", "worldbreaker": "w ˈ ɜ ɹ l d b ɹ ˌ A k ə ɹ", "shh": "ʃ ː ː", "ts": "t ˈ i z", "lived": "l ˈ ɪ v d", "that's": "ð ˈ æ t s", "what's": "w ˈ ʌ t s" },
+    "gb": { "aren": "ˈ a ɹ ə n", "ysmere": "ˈ ɪ z m ɪ ə", "ilune": "ɪ l ˈ u ː n", "sefa": "s ˈ ɛ f ə", "halden": "h ˈ ɔ ː l d ə n", "ansa": "ˈ a n s ə", "teo": "t ˈ A Q", "osk": "ˈ ɒ s k", "cinderfall": "s ˈ ɪ n d ə f ɔ ː l", "worldbreaker": "w ˈ ɜ ː l d b ɹ A k ə", "shh": "ʃ ː ː", "ts": "t ˈ i ː z", "lived": "l ˈ ɪ v d", "that's": "ð ˈ a t s", "what's": "w ˈ ɒ t s" }
+  }
+}

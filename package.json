@@ -1,0 +1,15 @@
+{
+  "name": "stick-collision",
+  "version": "5.2.0",
+  "private": true,
+  "type": "module",
+  "description": "STICK: COLLISION - a 2D stickman fighting game with a story and a fighter workshop",
+  "scripts": {
+    "font": "node tools/make-font.mjs",
+    "build": "node tools/build.mjs",
+    "test": "node tests/six.mjs && node tests/forge.mjs && node tests/target.mjs && node tests/unfair.mjs && node tests/sim.mjs",
+    "qa": "node tools/qa.mjs",
+    "story": "node tools/story-run.mjs",
+    "serve": "node tools/serve.mjs"
+  }
+}

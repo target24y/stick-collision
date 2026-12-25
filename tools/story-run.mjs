@@ -1,0 +1,22 @@
+// Plays the story from the first line to the last through the real game loop, with a simulated player and the clock
+// sped up. Reports every piece, how it ended, and anything the page complained about.
+// node tools/story-run.mjs [chapters] [difficulty 0-2] [skill 0-3]
+import { host, launch } from './browser.mjs'; import { resolve } from 'node:path';
+const [chs = '1,2,3,4,5,6,7,8', level = '1', skill = '2'] = process.argv.slice(2), srv = await host(resolve(import.meta.dirname, '../dist')); let bad = 0;
+const play = async ch => {
+  const b = await launch({ width: 640, height: 400 }), t0 = Date.now(); try {
+    await b.open(srv.url); await b.wait(900);
+    const res = await b.eval(`(async () => { const { app, save, UI, STORY, Brain, input } = __sc, out = [], click = s => document.querySelector(s)?.click(), nap = n => new Promise(q => setTimeout(q, n)); save.story.level = ${level}; save.settings.quality = 0; app.apply(); save.story.open = 8; for (let i = 1; i < ${ch}; i++) save.story.done[i] = 1; save.story.at = { ch: ${ch}, node: 0 }; const end = performance.now() + 58000; const key = (c, t) => dispatchEvent(new KeyboardEvent(t, { code: c }));
+      STORY.home(); await nap(60); click('#go'); let last = '', me = new Brain(${skill}), lines = new Set(), was = null; const orig = __sc.step;
+      while (performance.now() < end) { await nap(0); if (document.querySelector('#nx, #hm')) { out.push('finished: ' + document.querySelector('.tale h2').textContent + ', next ' + JSON.stringify(save.story.at)); break; } if (document.querySelector('#ag')) { out.push('  failed: ' + document.querySelector('.tale > p').textContent.slice(0, 60)); click(document.querySelector('#on') ? '#on' : '#ag'); await nap(700); last = ''; continue; }
+        const T = app.tale || app.s?.tale; if (!T || app.busy || app.scene === 'load') { continue; } const id = T.ch + '.' + T.node + (T.C.nodes[T.node]?.[0] || ''); if (id !== last) { last = id; me = new Brain(${skill}); out.push(id + ' ' + (T.C.nodes[T.node]?.[1]?.goal || T.C.nodes[T.node]?.[1] || '')); }
+        for (let n = 0; n < 40; n++) { if (app.scene === 'story' && app.act && !app.paused) { const a = app.act, d = a.def; const now = a.h || a.tk?.h; if (now && !now.over) { lines.add(now.l.key); if (!(d?.notes)) now.stop(); }
+            if (!d) { if (n % 4 === 0) a.press(); } else if (d.items) { const q = a.things.find(q => !q.seen); const x = q ? q.x : d.exit + 60, dx = x - a.me.x; if (Math.abs(dx) > 40) { key(dx > 0 ? 'KeyD' : 'KeyA', 'keydown'); key(dx > 0 ? 'KeyA' : 'KeyD', 'keyup'); } else { key('KeyD', 'keyup'); key('KeyA', 'keyup'); key('KeyF', 'keyup'); key('KeyF', 'keydown'); } }
+            else if (d.kind) { const w = a.gt > a.period - 40; key('KeyS', w ? 'keydown' : 'keyup'); key('KeyD', w ? 'keyup' : 'keydown'); } else if (d.notes) { const q = a.L.find(q => q.s === 0 && q.at - a.clock <= 1); key('KeyF', a.L.some(q => q.s === 1) ? 'keydown' : 'keyup'); if (q) a.tapNow = true; a.L.forEach(q => { if (q.s === 1) q.h = q.len; }); }
+            __sc.step(); if (d?.notes && now) now.stop(); }
+          else if (app.scene === 'fight' && !app.paused && app.m) { app.brains[0] = app.s.rule.type === 'peace' || app.s.rule.type === 'quiet' ? { think: () => ({ down: true }) } : me; const h = app.s.tk?.h; if (h && !h.over) { lines.add(h.l.key); h.stop(); } __sc.step(); if (!app.m) break; app.m.slow = 1; if (app.ended) break; } else break; } ['KeyD', 'KeyA', 'KeyS', 'KeyF'].forEach(k => 0); }
+      if (performance.now() >= end) out.push('OUT OF TIME at ' + last + ' scene ' + app.scene + ' paused ' + app.paused); const pack = 'ch${ch}', all = __sc.story.lineKeys(pack), miss = all.filter(k => !lines.has(k)); out.push('  lines heard ' + (all.length - miss.length) + ' of ' + all.length + (miss.length ? ', not: ' + miss.join(' ') : ''), '  notes ' + Object.keys(save.story.lore).length + ', challenges ' + Object.keys(save.story.medals).length); return out; })()`);
+    console.log(`\n== chapter ${ch} (${Math.round((Date.now() - t0) / 1000)}s)\n` + res.join('\n')); if (!res.some(r => r.startsWith('finished'))) bad++;
+  } catch (e) { bad++; console.log('chapter ' + ch, e.message); } finally { if (b.errors.length) { bad++; console.log('PAGE ERRORS\n' + [...new Set(b.errors)].slice(0, 5).join('\n')); } await b.close(); }
+};
+const Q = chs.split(','); await Promise.all([0, 1, 2].map(async () => { while (Q.length) await play(Q.shift()); })); srv.close(); process.exit(bad ? 1 : 0);

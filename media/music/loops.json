@@ -1,0 +1,102 @@
+{
+ "theme": {
+  "secs": 68.57143,
+  "loop": true,
+  "hot": false
+ },
+ "phantom": {
+  "secs": 54.85714,
+  "loop": true,
+  "hot": false
+ },
+ "titan": {
+  "secs": 45.71429,
+  "loop": true,
+  "hot": false
+ },
+ "shadow": {
+  "secs": 53.33333,
+  "loop": true,
+  "hot": false
+ },
+ "voltage": {
+  "secs": 50.90909,
+  "loop": true,
+  "hot": false
+ },
+ "frost": {
+  "secs": 57.93104,
+  "loop": true,
+  "hot": false
+ },
+ "inferno": {
+  "secs": 51.42857,
+  "loop": true,
+  "hot": false
+ },
+ "mystery": {
+  "secs": 56.0,
+  "loop": true,
+  "hot": false
+ },
+ "sorrow": {
+  "secs": 51.42857,
+  "loop": true,
+  "hot": false
+ },
+ "reveal": {
+  "secs": 63.15789,
+  "loop": true,
+  "hot": false
+ },
+ "echoes": {
+  "secs": 40.56338,
+  "loop": true,
+  "hot": true
+ },
+ "friends": {
+  "secs": 42.98508,
+  "loop": true,
+  "hot": true
+ },
+ "hearth": {
+  "secs": 46.95653,
+  "loop": true,
+  "hot": false
+ },
+ "meridian": {
+  "secs": 58.18181,
+  "loop": true,
+  "hot": false
+ },
+ "finale": {
+  "secs": 87.27272,
+  "loop": true,
+  "hot": false
+ },
+ "dawn": {
+  "secs": 53.33333,
+  "loop": true,
+  "hot": false
+ },
+ "end": {
+  "secs": 5.33333,
+  "loop": false,
+  "hot": false
+ },
+ "triumph": {
+  "secs": 4.28571,
+  "loop": false,
+  "hot": false
+ },
+ "found": {
+  "secs": 3.12499,
+  "loop": false,
+  "hot": false
+ },
+ "convergence": {
+  "secs": 60.0,
+  "loop": true,
+  "hot": false
+ }
+}
