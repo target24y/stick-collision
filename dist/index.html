@@ -2726,7 +2726,8 @@ const $game_edge_js = (() => {
 //   slip   how often a blow that would have landed is simply not there any more (0..1)
 //   sure   slips even while staggered, and never drops its guard
 //   crush  how much more a guard costs the person behind it        start   energy at the start of a round (0..1)
-//   give   how often he lets an attack through on purpose (0..1)   floor  health never falls below this share of it (0..1)
+//   give   how often he lets an attack through on purpose (0..1)   floor  health never falls below this share of it (0..1),
+//          and whoever has one cannot lose: once there everything is slipped, and the clock and draws go their way
 //   free   his powers stop costing him anything (TARGET only)
 const EDGES = {
   hard: { hp: 1.06, pow: 1.1, egain: 1.3, regen: 1.2, crush: 1.2, slip: .06, start: .34 }, expert: { hp: 1.08, pow: 1.12, speed: 1.04, egain: 1.4, regen: 1.3, crush: 1.35, slip: .1, start: .5 },
@@ -2734,8 +2735,8 @@ const EDGES = {
 };
 /** What TARGET brings to the last fight, from Easy to Expert. */
 const SEVENTH = [
-  { hp: 1.2, pow: 1, slip: .3, start: .34 },
-  { hp: 1.2, pow: 1.05, speed: 1.05, egain: 1.3, regen: 1.3, slip: .4, crush: 1.2, start: .67 },
+  { hp: 1.2, pow: 1, slip: .3, floor: .5, start: .34 },
+  { hp: 1.2, pow: 1.05, speed: 1.05, egain: 1.3, regen: 1.3, slip: .4, floor: .5, crush: 1.2, start: .67 },
   { hp: 1.8, pow: 1, speed: 1.2, egain: 3, regen: 3, quick: .8, slip: .96, sure: 1, give: .2, floor: .5, crush: 2, start: 1, free: 1 },
   { hp: 2.2, pow: 1.15, speed: 1.3, egain: 4, regen: 6, quick: .7, slip: 1, sure: 1, give: .16, floor: .5, crush: 2.6, start: 1, free: 1 }
 ];
@@ -3066,13 +3067,13 @@ class Match {
     const side = (sx === def.x ? att.x : sx) > def.x ? 1 : -1, away = -side, tip = sp.tips?.[Math.min(o.i || 0, sp.tips.length - 1)];
     const hx = def.x + side * 20 * def.c.scale, hy = tip ? Math.max(def.y - 180, Math.min(def.y - 14, att.y - tip[1] * att.c.scale)) : def.y - (o.hy ?? 115) * def.c.scale;
     if (def.guarding && def.grounded && side === def.dir && (def.state === 'free' || def.state === 'block')) {
-      const k = att.c.edge?.crush || 1; def.hp = Math.max(1, def.hp - sp.dmg * .07 * k); def.stamina -= sp.dmg * 2.5 * (sp.pierce || 1) * k; def.regen = 45; def.t = 0; def.vx = away * (3 + Math.min(12, sp.kb[0]) * .7); if (Math.abs(def.x) > WALL - 40 && att.grounded && !o.shot) att.vx += side * 7;
+      const k = att.c.edge?.crush || 1; def.hp = Math.max(1, def.maxHp * (def.c.edge?.floor || 0), def.hp - sp.dmg * .07 * k); def.stamina -= sp.dmg * 2.5 * (sp.pierce || 1) * k; def.regen = 45; def.t = 0; def.vx = away * (3 + Math.min(12, sp.kb[0]) * .7); if (Math.abs(def.x) > WALL - 40 && att.grounded && !o.shot) att.vx += side * 7;
       def.energy = Math.min(def.eMax, def.energy + sp.dmg * (def.c.egain || 1)); this.stats[def.side].blocks++; this.stop = 4;
       if (def.stamina <= 0) { def.stamina = 40; def.state = 'hurt'; def.rx = 'lift'; def.dizzy = true; def.stun = 58; def.guarding = false; this.stop = 10; this.slowT = 14; this.emit('break', def, hx, hy); }
       else { def.state = 'block'; def.stun = Math.round(Math.min(34, sp.stun) * .5 + 4); this.emit('block', def, hx, hy, side); }
       return 'block';
     }
-    if (def.mv && def.armorLeft > 0 && !sp.lock && !sp.ult) { def.armorLeft--; def.hp = Math.max(1, def.hp - sp.dmg * .5); def.flash = 4; this.stop = 5; this.emit('armor', def, hx, hy, side); return 'armor'; }
+    if (def.mv && def.armorLeft > 0 && !sp.lock && !sp.ult) { def.armorLeft--; def.hp = Math.max(1, def.maxHp * (def.c.edge?.floor || 0), def.hp - sp.dmg * .5); def.flash = 4; this.stop = 5; this.emit('armor', def, hx, hy, side); return 'armor'; }
     if (!HELD.includes(def.state)) { att.combo = 0; att.comboDmg = 0; att.chain = []; def.juggle = 0; def.bounced = def.walled = 0; }
     if (def.state === 'launched' && ++def.juggle > 10) { def.inv = 40; return null; }
     att.combo++; const n = att.combo, buff = att.buff > 0 && !sp.fromShot ? 1.18 : 1;
@@ -3098,14 +3099,14 @@ class Match {
   slip(def, att, sp, o) {
     const e = def.c.edge, low = e.floor && def.hp <= def.maxHp * e.floor + .5; if (def.state === 'locked') return false;
     if (e.give && !low) { if (att.atkId !== def.gifted) { def.gifted = att.atkId; if (def.gift < 1 && this.rand() < e.give) def.gift = 1 + (this.rand() * 4 | 0); } if (def.gift > 0) { def.gift--; return false; } } // this one he lets you have
-    if (def.helpless && !e.sure || !low && e.slip < 1 && this.rand() >= e.slip) return false; const own = def.mv?.ult || def.mv?.kind === 'cine', near = !o.shot && att.grounded; this.stats[def.side].slips++; def.inv = Math.max(def.inv, 13);
+    if (def.helpless && !e.sure && !low || !low && e.slip < 1 && this.rand() >= e.slip) return false; const own = def.mv?.ult || def.mv?.kind === 'cine', near = !o.shot && att.grounded; this.stats[def.side].slips++; def.inv = Math.max(def.inv, 13);
     if (own) { this.emit('slip', def, 'through', def.x); return true; } // nothing interrupts what he has already begun
     const from = def.x, seventh = def.id === 'target'; def.interrupt(); def.state = 'free'; def.t = 0; def.dizzy = false; def.lean = 11; def.buf = {}; if (def.y < 0) def.vy = Math.min(def.vy, 2);
     if (near && seventh && this.rand() < .62) { const d = 118, s = Math.sign(att.x - def.x) || att.dir, x = Math.abs(att.x + s * d) > WALL ? att.x - s * d : att.x + s * d; def.place(x, 0, Math.sign(att.x - x) || 1); def.vx = def.vy = 0; def.exit = 8; def.lean = 0; this.emit('slip', def, 'behind', from); }
     else { def.vx = (near ? 9 : 4) * (Math.sign(def.x - att.x) || -def.dir); this.emit('slip', def, 'back', from); }
     return true;
   }
-  timeout() { const [a, b] = this.f, ra = a.hp / a.maxHp, rb = b.hp / b.maxHp; if (Math.abs(ra - rb) < .005) this.finish(null, null, 'draw'); else this.finish(ra > rb ? a : b, ra > rb ? b : a, 'time'); }
+  timeout() { const [a, b] = this.f, sure = this.f.find(f => f.c.edge?.floor); if (sure) return this.finish(sure, this.foe(sure), 'time'); const ra = a.hp / a.maxHp, rb = b.hp / b.maxHp; if (Math.abs(ra - rb) < .005) this.finish(null, null, 'draw'); else this.finish(ra > rb ? a : b, ra > rb ? b : a, 'time'); }
   finish(w, l, how) {
     this.winner = w; this.how = how; this.stop = how === 'ko' ? 12 : 0; this.setPhase('ko'); this.cine = null;
     for (const f of this.f) if (f !== l && f.mv && !f.seq) f.armorLeft = 0;

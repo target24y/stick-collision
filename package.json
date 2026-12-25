@@ -1,6 +1,6 @@
 {
   "name": "stick-collision",
-  "version": "5.2.0",
+  "version": "5.2.1",
   "private": true,
   "type": "module",
   "description": "STICK: COLLISION - a 2D stickman fighting game with a story and a fighter workshop",

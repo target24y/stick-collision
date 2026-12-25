@@ -1,5 +1,13 @@
 # Progress
 
+## TARGET never loses V5.2.1, 25 December 2026
+
+- TARGET cannot be beaten in the Campaign on any difficulty. Before, the Expert CPU beat him in 41% of matches on Easy and 2% on Normal
+- Closed: landing a few hits and running out the clock (it worked even on Expert), five draws in a row, and damage through his guard below half health
+- On every difficulty his health stops at half, and if time runs out the round is his
+- 2,160 matches, nine kinds of challenger on four difficulties, three of them never losing health: no round lost (`node tools/unfair.mjs 60 6`)
+- Every other mode is unchanged: there he can still be beaten
+
 ## Longer last fight, phone controls V5.2, 25 December 2026
 
 - TARGET toys with you for longer and lets some attacks land. On Hard and Expert his health never goes below half, and he still does not lose

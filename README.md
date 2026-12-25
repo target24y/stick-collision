@@ -26,7 +26,7 @@ Hold a direction to break into a run. Press Dash while being hit to break out of
 
 **On a phone or tablet:** hold it sideways. Put your left thumb anywhere on the left half to get the thumbstick: up jumps, down guards, two quick flicks dash. The buttons are on the right, and **Power** is guard + special in one tap. Size, visibility, vibration and plain arrows are in Settings, Touch. On an iPhone use Share, Add to Home Screen, and open it from there to get the full screen.
 
-**The last fight:** the Campaign ends with Target. On Hard and Expert he is not meant to be beaten.
+**The last fight:** the Campaign ends with Target. He cannot be beaten, on any difficulty.
 
 **Learning combos:** Training, then pause, then Combo library. Each fighter has seven, with the buttons and a live preview. "Show me in the arena" performs it, "Practise this" tracks your progress, and Training options has slow motion, collision boundaries and rival behaviour.
 

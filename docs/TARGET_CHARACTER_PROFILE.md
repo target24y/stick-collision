@@ -41,7 +41,7 @@ Seven combos of his own, in the combo library. He plays by placing the point fir
 
 ## The last fight
 
-On Hard and Expert he is not meant to be beaten.
+He cannot be beaten, on any difficulty. Easy and Normal only feel kinder.
 
 | | Health | Damage | Speed | Attacks he slips |
 |---|---|---|---|---|
@@ -56,7 +56,8 @@ You get more health for this fight too: x1.2 on Easy and Normal, x1.4 on Hard an
 
 - **He toys with you.** He stands there and lets you try, for four to eight seconds at a time. Sometimes his answer is only a tap or two, and it starts again.
 - **He gives you some.** On Hard and Expert he lets one to four of your attacks land now and then.
-- **Never below half.** On Hard and Expert his health stops at half. From there on nothing lands.
+- **Never below half.** On every difficulty his health stops at half. From there on nothing lands.
+- **The clock is his.** If time runs out in this fight, the round is his, whatever the health bars say.
 - **He holds nothing back.** Full energy at the start of a round, almost no cooldowns, Shortest Path for free, and an ultimate in most rounds.
 - **He breaks out** of any combo at once, on the levels where one can start.
 

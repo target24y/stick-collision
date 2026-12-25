@@ -5,7 +5,8 @@
 //   slip   how often a blow that would have landed is simply not there any more (0..1)
 //   sure   slips even while staggered, and never drops its guard
 //   crush  how much more a guard costs the person behind it        start   energy at the start of a round (0..1)
-//   give   how often he lets an attack through on purpose (0..1)   floor  health never falls below this share of it (0..1)
+//   give   how often he lets an attack through on purpose (0..1)   floor  health never falls below this share of it (0..1),
+//          and whoever has one cannot lose: once there everything is slipped, and the clock and draws go their way
 //   free   his powers stop costing him anything (TARGET only)
 const EDGES = {
   hard: { hp: 1.06, pow: 1.1, egain: 1.3, regen: 1.2, crush: 1.2, slip: .06, start: .34 }, expert: { hp: 1.08, pow: 1.12, speed: 1.04, egain: 1.4, regen: 1.3, crush: 1.35, slip: .1, start: .5 },
@@ -13,8 +14,8 @@ const EDGES = {
 };
 /** What TARGET brings to the last fight, from Easy to Expert. */
 export const SEVENTH = [
-  { hp: 1.2, pow: 1, slip: .3, start: .34 },
-  { hp: 1.2, pow: 1.05, speed: 1.05, egain: 1.3, regen: 1.3, slip: .4, crush: 1.2, start: .67 },
+  { hp: 1.2, pow: 1, slip: .3, floor: .5, start: .34 },
+  { hp: 1.2, pow: 1.05, speed: 1.05, egain: 1.3, regen: 1.3, slip: .4, floor: .5, crush: 1.2, start: .67 },
   { hp: 1.8, pow: 1, speed: 1.2, egain: 3, regen: 3, quick: .8, slip: .96, sure: 1, give: .2, floor: .5, crush: 2, start: 1, free: 1 },
   { hp: 2.2, pow: 1.15, speed: 1.3, egain: 4, regen: 6, quick: .7, slip: 1, sure: 1, give: .16, floor: .5, crush: 2.6, start: 1, free: 1 }
 ];
