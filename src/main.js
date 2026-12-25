@@ -27,6 +27,7 @@ import * as UI from './ui/ui.js';
 import * as STORY from './ui/story.js';
 import './ui/workshop.js';
 import * as pad from './ui/touch.js';
+import { bindBack } from './ui/back.js';
 import { showcase } from './ui/showcase.js';
 import { Lab } from './ui/lab.js';
 import { Session } from './modes.js';
@@ -89,7 +90,7 @@ app.watch = (rec, back, part) => app.curtain(card(who(rec.cfg.p1), who(rec.cfg.p
 app.jump = t => { const p = app.rp; p.pl.seek(Math.max(0, Math.min(p.rec.frames, t))); app.m = p.pl.m; app.m.events.length = 0; r.hud.msgs = []; r.start(app.m, p.rec.arena); r.cam.reset(1.15, (app.m.f[0].x + app.m.f[1].x) / 2); p.t = p.pl.at; if (p.list) { const q = p.list[p.n]; r.hud.say(q.text.toUpperCase(), '', '#ffffff', 80, 46, 196); } };
 function reel() { const p = app.rp; if (!p.on) return; if (p.pl.done) { p.on = false; return; } p.pl.step(); r.step(app.m); p.t = p.pl.at; const q = p.list?.[p.n]; if (q && p.t >= Math.min(q.to, p.rec.frames - 1)) { if (++p.n < p.list.length) app.jump(p.list[p.n].from); else { p.n = p.list.length - 1; p.on = false; } } }
 app.apply = q => { if (q) { delete S.autoTier; app.frames.length = 0; } r.setTier(S.quality === 'auto' ? S.autoTier ?? 1 : S.quality); document.body.classList.toggle('calm', S.reduced); document.body.classList.toggle('touching', S.touch === 'on' || (S.touch === 'auto' && (coarse || app.touched === true))); pad.apply(); $('fps').textContent = ''; };
-app.fullscreen = v => { try { const p = v ? document.documentElement.requestFullscreen?.() : document.exitFullscreen?.(); p?.catch?.(() => {}); if (v) screen.orientation?.lock?.('landscape').catch(() => {}); } catch { /* not supported here */ } };
+app.fullscreen = v => { app.windowed = !v; try { const p = v ? document.documentElement.requestFullscreen?.() : document.exitFullscreen?.(); p?.catch?.(() => {}); if (v) screen.orientation?.lock?.('landscape').catch(() => {}); } catch { /* not supported here */ } };
 function dummy(m) { const o = {}, d = app.s.dummy; if (d === 1) o.down = true; if (d === 2 && m.frames % 70 === 0) o.up = true; return o; }
 function step() {
   if (app.scene === 'booth') { app.booth.step(); return; }
@@ -125,7 +126,7 @@ addEventListener('keydown', e => { if (e.code !== 'Tab' || app.busy) return; con
 // the first tap on a phone or tablet takes the whole screen and turns it sideways, where the browser allows that
 let asked = false; addEventListener('pointerdown', e => { if (e.pointerType === 'touch' && !app.touched) { app.touched = true; app.apply(); } }, true);
 addEventListener('pointerup', e => { if (e.pointerType !== 'touch' || asked || S.touch === 'off') return; asked = true; if (!document.fullscreenElement && !matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches) app.fullscreen(true); }, true);
-UI.ui.app = app; layout(); app.apply(); demo(); requestAnimationFrame(frame);
+UI.ui.app = app; bindBack(stage, () => { asked = false; }); layout(); app.apply(); demo(); requestAnimationFrame(frame);
 (async () => { app.booting = true; try { await document.fonts?.ready; await rehearse(app.m.f[0].id, app.m.f[1].id, 'temple', 650); } catch (e) { console.error(e); } if (app.scene === 'load' || app.scene === 'demo') { app.scene = 'demo'; app.m = null; demo(); UI.title(); music('title'); } veil.className = 'out'; setTimeout(() => { if (!app.busy) veil.className = ''; }, 420); app.booting = false; })();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('./sw.js').catch(() => {});
 if (/[?&]debug/.test(location.search) || location.protocol === 'http:' && /^(127\.0\.0\.1|localhost)$/.test(location.hostname)) window.__sc = { forge, format, fighters, app, r, save, UI, STORY, step, input, Brain, audio, plates, story, talk };

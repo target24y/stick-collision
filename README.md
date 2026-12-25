@@ -24,7 +24,7 @@ Open `dist/index.html` in a current version of Chrome, Edge or Firefox. Double-c
 
 Hold a direction to break into a run. Press Dash while being hit to break out of a combo (2 bars). After three hits the Ultimate key performs the finisher; hold Guard with it to get the full ultimate instead.
 
-**On a phone or tablet:** hold it sideways. Put your left thumb anywhere on the left half to get the thumbstick: up jumps, down guards, two quick flicks dash. The buttons are on the right, and **Power** is guard + special in one tap. Size, visibility, vibration and plain arrows are in Settings, Touch. On an iPhone use Share, Add to Home Screen, and open it from there to get the full screen.
+**On a phone or tablet:** hold it sideways. Put your left thumb anywhere on the left half to get the thumbstick: up jumps, down guards, two quick flicks dash. The buttons are on the right, and **Power** is guard + special in one tap. Size, visibility, vibration and plain arrows are in Settings, Touch. To go back, press Back at the top left, swipe in from the left edge, or use your phone's own back gesture. In a fight it pauses. On an iPhone use Share, Add to Home Screen, and open it from there to get the full screen.
 
 **The last fight:** the Campaign ends with Target. He cannot be beaten, on any difficulty.
 

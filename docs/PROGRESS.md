@@ -1,5 +1,16 @@
 # Progress
 
+## Going back V5.3, 25 December 2026
+
+Asked for by the first people who played it on a phone.
+
+- Every screen that can be left has a Back button at the top left. The page before a Campaign or Tournament fight had none
+- A swipe in from the left edge goes back, and so do the back gesture and button of the device. They used to leave the game. On the title they still do
+- In a fight they pause. The thumbstick is not affected
+- Going back before a fight leads to the page of the mode, where Carry on keeps the place. It used to end the run
+- The Archives return to where they were opened
+- Settings has three columns: the last two Touch options were hidden behind the buttons at the bottom
+
 ## TARGET never loses V5.2.1, 25 December 2026
 
 - TARGET cannot be beaten in the Campaign on any difficulty. Before, the Expert CPU beat him in 41% of matches on Easy and 2% on Normal
